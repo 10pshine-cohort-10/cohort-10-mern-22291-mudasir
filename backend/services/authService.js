@@ -23,13 +23,13 @@ const login = async (email, password) => {
   // 1. Find user
   const user = await userModel.findUserByEmail(email);
   if (!user) {
-    throw new Error('Invalid credentials');
+    throw new Error('Email not found'); // <-- Updated
   }
 
   // 2. Compare password
   const isMatch = await bcrypt.compare(password, user.password_hash);
   if (!isMatch) {
-    throw new Error('Invalid credentials');
+    throw new Error('Incorrect password'); // <-- Updated
   }
 
   // 3. Generate JWT token
