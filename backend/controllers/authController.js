@@ -39,7 +39,8 @@ const login = async (req, res, next) => {
     
     res.status(200).json({ status: 'success', data: result });
   } catch (err) {
-    if (err.message === 'Invalid credentials') {
+    // Update: Catch the specific error messages from the service
+    if (err.message === 'Email not found' || err.message === 'Incorrect password') {
       return res.status(401).json({ status: 'error', message: err.message });
     }
     next(err);

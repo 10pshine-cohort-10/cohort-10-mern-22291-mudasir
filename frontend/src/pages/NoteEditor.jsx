@@ -4,7 +4,18 @@ import axiosClient from '../api/axiosClient';
 import ReactQuill from 'react-quill-new';
 import 'react-quill-new/dist/quill.snow.css';
 import { ArrowLeft, Save } from 'lucide-react';
+import toast from 'react-hot-toast'; // <-- Added Toast
 import '../App.css';
+
+// Upgraded Toolbar
+const modules = {
+  toolbar: [
+    [{ header: [1, 2, 3, false] }], // Headings
+    ['bold', 'italic', 'underline', 'strike'], // Text styles
+    [{ list: 'ordered' }, { list: 'bullet' }], // Lists
+    ['clean'], // Remove formatting
+  ],
+};
 
 export default function NoteEditor() {
   const { id } = useParams();
@@ -14,7 +25,7 @@ export default function NoteEditor() {
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
   const [error, setError] = useState('');
-  const [loadError, setLoadError] = useState(false); // Track load failure specifically
+  const [loadError, setLoadError] = useState(false); 
   const [loading, setLoading] = useState(isEditing);
   const [saving, setSaving] = useState(false);
 
@@ -27,7 +38,8 @@ export default function NoteEditor() {
           setContent(res.data.data.content || '');
         } catch (err) {
           setError('Failed to load note. You cannot edit this note right now.');
-          setLoadError(true); // Only lock editing if LOAD fails
+          setLoadError(true); 
+          toast.error('Failed to load note'); // <-- Added Toast
         } finally {
           setLoading(false);
         }
@@ -50,12 +62,15 @@ export default function NoteEditor() {
     try {
       if (isEditing) {
         await axiosClient.put(`/notes/${id}`, { title, content });
+        toast.success('Note updated successfully'); // <-- Added Toast
       } else {
         await axiosClient.post('/notes', { title, content });
+        toast.success('Note created successfully'); // <-- Added Toast
       }
       navigate('/dashboard');
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to save note');
+      toast.error('Failed to save note'); // <-- Added Toast
     } finally {
       setSaving(false);
     }
@@ -82,7 +97,7 @@ export default function NoteEditor() {
         placeholder="Note Title"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
-        disabled={loadError} // Only disable if load failed
+        disabled={loadError} 
         style={{ fontSize: '24px', fontWeight: '600', marginBottom: '16px', padding: '12px' }}
       />
 
@@ -91,7 +106,8 @@ export default function NoteEditor() {
           theme="snow"
           value={content}
           onChange={setContent}
-          readOnly={loadError} // Only read-only if load failed
+          readOnly={loadError}
+          modules={modules} // <-- Added Toolbar modules
           style={{ height: '400px', marginBottom: '40px' }}
         />
       </div>
