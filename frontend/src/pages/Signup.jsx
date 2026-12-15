@@ -2,6 +2,7 @@ import { useState } from 'react';
 import axiosClient from '../api/axiosClient';
 import { useNavigate, Link } from 'react-router-dom';
 import { UserPlus } from 'lucide-react';
+import toast from 'react-hot-toast';
 import '../App.css';
 
 export default function Signup() {
@@ -16,9 +17,18 @@ export default function Signup() {
     
     try {
       await axiosClient.post('/auth/signup', { email, password });
-      navigate('/login'); 
+      
+      // Show success toast
+      toast.success('Account created successfully! Redirecting to login...');
+      
+      // Wait 2 seconds so they can see the toast before redirecting
+      setTimeout(() => {
+        navigate('/login');
+      }, 2000);
+
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to create account.');
+      toast.error('Failed to create account');
     }
   };
 
@@ -59,12 +69,12 @@ export default function Signup() {
 
           <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '8px' }}>
             <UserPlus size={18} />
-            Sign Up
+            Signup
           </button>
         </form>
         
         <div className="form-footer">
-          Already have an account? <Link to="/login">Sign in</Link>
+          Already have an account? <Link to="/login">Login</Link>
         </div>
       </div>
     </div>

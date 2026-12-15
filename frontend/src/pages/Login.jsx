@@ -60,12 +60,12 @@ export default function Login() {
 
           <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: '8px' }}>
             <LogIn size={18} />
-            Sign In
+            Login
           </button>
         </form>
         
         <div className="form-footer">
-          Don't have an account? <Link to="/signup">Create one</Link>
+          Don't have an account? <Link to="/signup">Signup</Link>
         </div>
       </div>
     </div>
